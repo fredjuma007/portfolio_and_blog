@@ -22,6 +22,10 @@ import {
   Sparkles,
   ExternalLink,
   MessageCircle,
+  ShieldCheck,
+  CreditCard,
+  Layers,
+  Info,
 } from "lucide-react"
 import { SiX, SiWhatsapp } from "react-icons/si"
 
@@ -91,72 +95,259 @@ const DIRECT_LINKS = [
   },
 ]
 
-const SERVICE_PACKAGES = [
+interface ServicePackage {
+  id: string
+  title: string
+  badge: string
+  price: string
+  period: string
+  turnaround: string
+  description: string
+  features: string[]
+  footnote?: string
+  popular: boolean
+  gradient: string
+  border: string
+  btnColor: string
+}
+
+const CORE_WEB_PACKAGES: ServicePackage[] = [
   {
-    id: "frontend-polish",
-    title: "Startup Starter Pack and Blog",
-    badge: "Speed & UI",
-    price: "KES 30,000",
-    period: "starting rate",
-    turnaround: "1–2 weeks",
-    description: "Build a professional and modern web application for startup or business website and a blog  " ,
+    id: "business-website",
+    title: "Business Website & CMS",
+    badge: "Business Starter",
+    price: "KES 35,000",
+    period: "starter rate · milestone-based",
+    turnaround: "2–3 weeks",
+    description:
+      "Professional, modern website for businesses and startups needing credibility, clear service pages, and customer inquiries online.",
     features: [
-      "Responsive UI redesign (Dark/Light mode)",
-      "Tailwind CSS & micro-animations",
-      "SanityCMS Integration ",
-      "Mobile-first polish & cross-browser testing",
-      "Reusable, type-safe React component library",
-      "Inclusive of hosting & domain for 1 year",
-      "30 days post-launch support & bug fixing",
+      "Custom responsive UI (desktop, tablet & mobile; dark/light mode)",
+      "Core pages (Home, About, Services, Contact & WhatsApp lead flow)",
+      "Sanity CMS / Blog integration to edit content without touching code",
+      "Baseline on-page SEO, social sharing cards & Google indexing setup",
+      "Inclusive of domain & hosting for Year 1 (Year 2+ renewals billed to client)",
+      "30 days post-launch defect support",
     ],
     popular: false,
-    gradient: "from-cyan-500/10 to-blue-500/10",
+    gradient: "from-cyan-500/20 to-blue-500/15",
     border: "border-slate-200 dark:border-slate-800 hover:border-cyan-500/40",
-    btnColor: "bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700",
+    btnColor:
+      "bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700",
   },
   {
-    id: "fullstack-mvp",
-    title: "Full-Stack Web MVP",
+    id: "storefront-webapp",
+    title: "Custom Storefront & Web App",
     badge: "Most Popular",
-    price: "KES 95,000",
-    period: "starting rate",
-    turnaround: "2–4 weeks",
-    description: "Complete, production-ready web application from architectural concept to live deployment.",
+    price: "From KES 95,000",
+    period: "starting rate · milestone-based",
+    turnaround: "5–6 weeks",
+    description:
+      "Production-ready online store, booking system, or dynamic web application with M-Pesa & card checkout.",
     features: [
-      "Next.js App Router & TypeScript architecture",
-      "Relational Database (PostgreSQL / MySQL / Supabase)",
-      "Authentication & secure session management",
-      "Custom domain, SSL & Cloudflare/Vercel setup",
-      "SEO metadata & social sharing cards",
-      "60 days post-launch support & bug fixing",
+      "Custom Next.js App Router & TypeScript architecture",
+      "Sanity CMS + Relational SQL database (Cloudflare D1 / PostgreSQL) + R2 media",
+      "Payment gateway integration (Paystack or Pesapal — M-Pesa & cards)",
+      "Customer accounts, order/booking history & automated transactional emails",
+      "Early live UI review milestone (~Week 4), custom domain & SSL setup",
+      "60 days post-launch defect support",
     ],
+    footnote:
+      "Need an entry-level WordPress / WooCommerce store on a tighter budget? Scoped options start from KES 60,000 (~4 weeks).",
     popular: true,
-    gradient: "from-blue-600/15 via-blue-500/10 to-cyan-500/10",
-    border: "border-blue-500/40 dark:border-blue-500/40 hover:border-blue-500 shadow-lg shadow-blue-500/5",
-    btnColor: "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white shadow-md shadow-blue-500/25",
+    gradient: "from-blue-600/30 via-blue-500/20 to-cyan-500/20",
+    border:
+      "border-blue-500/40 dark:border-blue-500/40 hover:border-blue-500 shadow-lg shadow-blue-500/5",
+    btnColor:
+      "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white shadow-md shadow-blue-500/25",
   },
+  {
+    id: "platform-studio",
+    title: "Custom Platform & Operations Studio",
+    badge: "Advanced Systems",
+    price: "From KES 155,000",
+    period: "starting rate · milestone-based",
+    turnaround: "8–11 weeks",
+    description:
+      "Purpose-built Admin Studio, multi-role portals, and marketplace workflows that replace manual spreadsheets.",
+    features: [
+      "Everything in Custom Storefront & Web App, plus a dedicated Admin Studio",
+      "Multi-role portals (staff, suppliers, vendors, or authors with permissions)",
+      "Operational workflows: inventory tracking, fulfilment queues & payout records",
+      "Automated Nodemailer / Resend notifications & sales summaries",
+      "Server-side webhook verification & transaction-aware data safety",
+      "60 days post-launch defect support",
+    ],
+    popular: false,
+    gradient: "from-amber-500/25 to-blue-500/15",
+    border: "border-slate-200 dark:border-slate-800 hover:border-amber-500/40",
+    btnColor:
+      "bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700",
+  },
+]
+
+const SPECIALIZED_PACKAGES: ServicePackage[] = [
   {
     id: "android-app",
     title: "Native Android App",
     badge: "Mobile Native",
-    price: "KES 130,000",
-    period: "starting rate",
-    turnaround: "3–5 weeks",
-    description: "Fast, native Android application engineered with Kotlin, modern Jetpack Compose, and offline capabilities.",
+    price: "From KES 130,000",
+    period: "starting rate · milestone-based",
+    turnaround: "4–6 weeks",
+    description:
+      "Fast, native Android application engineered with Kotlin, modern Jetpack Compose, and offline-first sync.",
     features: [
-      "Modern Kotlin & Jetpack Compose UI",
-      "REST API integration & background sync",
-      "Offline-first caching & Room database",
-      "Material 3 design & dark mode support",
-      "Play Store deployment readiness & release bundles",
+      "Modern Kotlin & Jetpack Compose UI (Material 3 & dark mode)",
+      "REST API integration & background synchronization",
+      "Offline-first caching with local Room database",
+      "Play Store deployment readiness & signed release bundles",
       "90 days post-launch technical support",
     ],
     popular: false,
-    gradient: "from-purple-500/10 to-blue-500/10",
+    gradient: "from-purple-500/20 to-blue-500/15",
     border: "border-slate-200 dark:border-slate-800 hover:border-purple-500/40",
-    btnColor: "bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700",
+    btnColor:
+      "bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700",
+  },
+  {
+    id: "vps-phased",
+    title: "Dedicated VPS & Phased Systems",
+    badge: "Infrastructure & Scale",
+    price: "From KES 300,000",
+    period: "starting rate · 90 days or phased",
+    turnaround: "90 days / Phased",
+    description:
+      "Full-control VPS deployments or multi-phase product ecosystems built for teams needing custom server infrastructure or staged rollouts.",
+    features: [
+      "Client-owned VPS provisioning (Linux, Nginx/Caddy, Node.js, PostgreSQL or MySQL)",
+      "SSL automation, firewall hardening & scheduled database backups",
+      "Custom Nodemailer SMTP workflows & server-verified payment integrations",
+      "Structured multi-phase roadmaps (e.g., Phase 1 launch → Phase 2/3 expansion)",
+      "60 days post-launch defect support & operational handover documentation",
+    ],
+    popular: false,
+    gradient: "from-slate-500/20 to-blue-500/15",
+    border: "border-slate-200 dark:border-slate-800 hover:border-blue-500/40",
+    btnColor:
+      "bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700",
   },
 ]
+
+const COMMERCIAL_HIGHLIGHTS = [
+  {
+    icon: CreditCard,
+    title: "Milestone Payment Terms",
+    detail:
+      "Standard 50% commencement deposit and 50% upon completion, or clear per-phase milestones for multi-stage platforms.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Transparent Infrastructure Ownership",
+    detail:
+      "Year-1 domain & hosting are included on the KES 35,000 Business Website tier. On KES 95K+ custom platforms, cloud, domain, email & payment accounts stay registered in your name.",
+  },
+  {
+    icon: Layers,
+    title: "Real Payment & Support Readiness",
+    detail:
+      "Paystack or Pesapal (M-Pesa, Airtel Money & cards) verified server-side, plus a defined 30–90 day post-launch defect-correction period.",
+  },
+]
+
+function ServicePackageCard({
+  pkg,
+  onSelect,
+}: {
+  pkg: ServicePackage
+  onSelect: (pkgTitle: string) => void
+}) {
+  return (
+    <div
+      className={`relative flex flex-col rounded-2xl border ${pkg.border} bg-white dark:bg-[#0d1117] p-7 transition-all duration-300 hover:shadow-xl hover:scale-[1.01] group overflow-hidden`}
+    >
+      {/* Top subtle highlight */}
+      <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${pkg.gradient}`} />
+
+      {/* Header */}
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <span
+          className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
+            pkg.popular
+              ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30"
+              : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+          }`}
+        >
+          {pkg.badge}
+        </span>
+        <span className="flex items-center gap-1 text-xs text-slate-500 font-mono shrink-0">
+          <Clock className="w-3.5 h-3.5" />
+          {pkg.turnaround}
+        </span>
+      </div>
+
+      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{pkg.title}</h3>
+      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+        {pkg.description}
+      </p>
+
+      {/* Price */}
+      <div className="mb-6 pb-6 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            {pkg.price}
+          </span>
+        </div>
+        <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">{pkg.period}</span>
+      </div>
+
+      {/* Features */}
+      <div className="space-y-2.5 mb-6 flex-1">
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+          What&apos;s Included
+        </p>
+        {pkg.features.map((feature) => (
+          <div
+            key={feature}
+            className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300"
+          >
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+            <span>{feature}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Optional footnote (e.g. WordPress KES 60,000 option) */}
+      {pkg.footnote && (
+        <div className="mb-6 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/8 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-800 dark:text-amber-300/90">
+          <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" />
+          <span>{pkg.footnote}</span>
+        </div>
+      )}
+
+      {/* Actions: Request Service + WhatsApp */}
+      <div className="space-y-2.5 mt-auto pt-4">
+        <Button
+          onClick={() => onSelect(pkg.title)}
+          className={`w-full py-2.5 font-semibold text-sm transition-all duration-300 ${pkg.btnColor}`}
+        >
+          Request Package →
+        </Button>
+
+        <a
+          href={getWhatsAppUrl(
+            `Hi Fred! I'm interested in discussing the "${pkg.title}" package (${pkg.price}).`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-emerald-500/30 hover:border-emerald-500/60 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold text-xs transition-all duration-300"
+        >
+          <SiWhatsapp className="w-3.5 h-3.5" />
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  )
+}
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -486,93 +677,75 @@ function ContactContent() {
                 TAB 2: SERVICES & RATES (KES + WhatsApp + Custom Quote)
             ══════════════════════════════════════════════════════════════════ */}
             {activeTab === "services" && (
-              <div className="space-y-12 animate-fade-in">
+              <div className="space-y-14 animate-fade-in">
                 {/* Intro header */}
-                <div className="text-center max-w-2xl mx-auto mb-10">
+                <div className="text-center max-w-2xl mx-auto">
                   <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
-                    Development Packages & Transparent Rates
+                    Development Packages &amp; Transparent Rates
                   </h2>
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                    Clear scopes, modern engineering practices, and realistic delivery timelines. 
-                    Rates shown in Kenyan Shillings (KES).
+                    Structured scopes, realistic timelines, and milestone-based delivery—from normal
+                    business websites to custom commerce platforms, mobile apps, and dedicated VPS
+                    systems. Rates shown in Kenyan Shillings (KES).
                   </p>
                 </div>
 
-                {/* 3-Package Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {SERVICE_PACKAGES.map((pkg) => (
+                {/* Row 1: 3-Package Web & Platform Grid */}
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 font-mono">
+                      01 · Web &amp; Custom Platforms
+                    </span>
+                    <span className="hidden sm:inline-block text-xs text-slate-500 dark:text-slate-400 font-mono">
+                      50% commencement · 50% completion
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {CORE_WEB_PACKAGES.map((pkg) => (
+                      <ServicePackageCard
+                        key={pkg.id}
+                        pkg={pkg}
+                        onSelect={handleSelectPackage}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Row 2: Specialized Engineering (Native Android + Dedicated VPS / Phased) */}
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 font-mono">
+                      02 · Mobile &amp; Dedicated Infrastructure
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    {SPECIALIZED_PACKAGES.map((pkg) => (
+                      <ServicePackageCard
+                        key={pkg.id}
+                        pkg={pkg}
+                        onSelect={handleSelectPackage}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Commercial Terms & Transparency Strip */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {COMMERCIAL_HIGHLIGHTS.map(({ icon: Icon, title, detail }) => (
                     <div
-                      key={pkg.id}
-                      className={`relative flex flex-col rounded-2xl border ${pkg.border} bg-white dark:bg-[#0d1117] p-7 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group overflow-hidden`}
+                      key={title}
+                      className="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0d1117]/80 p-5 flex items-start gap-3.5"
                     >
-                      {/* Top subtle highlight */}
-                      <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${pkg.gradient}`} />
-
-                      {/* Header */}
-                      <div className="flex items-center justify-between mb-4">
-                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                          pkg.popular
-                            ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-                        }`}>
-                          {pkg.badge}
-                        </span>
-                        <span className="flex items-center gap-1 text-xs text-slate-500 font-mono">
-                          <Clock className="w-3.5 h-3.5" />
-                          {pkg.turnaround}
-                        </span>
+                      <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500 shrink-0">
+                        <Icon className="w-4 h-4" />
                       </div>
-
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                        {pkg.title}
-                      </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                        {pkg.description}
-                      </p>
-
-                      {/* Price */}
-                      <div className="mb-6 pb-6 border-b border-slate-100 dark:border-slate-800/80">
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                            {pkg.price}
-                          </span>
-                        </div>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                          {pkg.period} · milestone-based
-                        </span>
-                      </div>
-
-                      {/* Features */}
-                      <div className="space-y-2.5 mb-8 flex-1">
-                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
-                          What&apos;s Included
+                      <div>
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                          {title}
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                          {detail}
                         </p>
-                        {pkg.features.map((feature) => (
-                          <div key={feature} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                            <span>{feature}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Actions: Request Service + WhatsApp */}
-                      <div className="space-y-2.5 mt-auto pt-4">
-                        <Button
-                          onClick={() => handleSelectPackage(pkg.title)}
-                          className={`w-full py-2.5 font-semibold text-sm transition-all duration-300 ${pkg.btnColor}`}
-                        >
-                          Request Package →
-                        </Button>
-
-                        <a
-                          href={getWhatsAppUrl(`Hi Fred! I'm interested in discussing the "${pkg.title}" package (${pkg.price}).`)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-emerald-500/30 hover:border-emerald-500/60 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold text-xs transition-all duration-300"
-                        >
-                          <SiWhatsapp className="w-3.5 h-3.5" />
-                          Chat on WhatsApp
-                        </a>
                       </div>
                     </div>
                   ))}
